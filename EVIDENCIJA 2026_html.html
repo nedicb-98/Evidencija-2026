@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Evidencija 2026</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg1:#fff;--bg2:#f7f7f5;--bg3:#efefeb;--tx1:#1a1a1a;--tx2:#666;--br:rgba(0,0,0,0.1);--br2:rgba(0,0,0,0.22);--r1:8px;--r2:12px;--f:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--acc:#7F77DD}
+@media(prefers-color-scheme:dark){:root{--bg1:#1c1c1c;--bg2:#252525;--bg3:#141414;--tx1:#e6e6e6;--tx2:#999;--br:rgba(255,255,255,0.09);--br2:rgba(255,255,255,0.2)}}
+body{font-family:var(--f);background:var(--bg3);color:var(--tx1);font-size:14px}
+input,select,button,textarea{font-family:var(--f)}
+.app-nav{background:var(--bg1);border-bottom:0.5px solid var(--br);display:flex;align-items:stretch;padding:0 20px}
+.app-tab{padding:12px 20px;border:none;cursor:pointer;font-size:13px;font-weight:400;background:transparent;color:var(--tx2);border-bottom:2px solid transparent;white-space:nowrap}
+.app-tab.active{color:var(--tx1);border-bottom-color:var(--acc);font-weight:500}
+.app-tab:hover{color:var(--tx1)}
+.shdr{background:var(--bg1);border-bottom:0.5px solid var(--br);padding:10px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;min-height:48px}
+.shdr-title{font-size:14px;font-weight:500}
+.sub-tabs{background:var(--bg1);border-bottom:0.5px solid var(--br);display:flex;padding:0 20px}
+.sub-tab{padding:9px 14px;border:none;cursor:pointer;font-size:13px;background:transparent;color:var(--tx2);border-bottom:2px solid transparent}
+.sub-tab.active{color:var(--tx1);border-bottom-color:var(--acc);font-weight:500}
+.body{padding:20px;max-width:980px;margin:0 auto}
+.section{display:none}.section.active{display:block}
+.cards4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:20px}
+.cards5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:20px}
+.card{background:var(--bg2);border-radius:var(--r2);border:0.5px solid var(--br);padding:14px 16px}
+.card-l{font-size:10px;color:var(--tx2);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:5px}
+.card-v{font-size:17px;font-weight:500}
+.sec-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.btn-p{padding:7px 14px;border-radius:var(--r1);border:none;background:var(--acc);color:#fff;cursor:pointer;font-size:13px;font-weight:500}
+.btn-s{padding:6px 14px;border-radius:var(--r1);border:0.5px solid var(--br2);background:transparent;color:var(--tx2);cursor:pointer;font-size:13px}
+.btn-e{padding:2px 8px;border-radius:5px;border:0.5px solid var(--br2);background:transparent;color:var(--tx2);cursor:pointer;font-size:11px}
+.btn-d{padding:2px 8px;border-radius:5px;border:0.5px solid rgba(216,90,48,0.3);background:transparent;color:#D85A30;cursor:pointer;font-size:11px;margin-left:4px}
+.nav-btn{padding:5px 12px;border:0.5px solid var(--br2);border-radius:var(--r1);background:transparent;color:var(--tx1);cursor:pointer;font-size:13px}
+.nav-btn:hover{background:var(--bg2)}
+.mon-label{font-size:14px;font-weight:500;min-width:120px;text-align:center}
+.stbtn{padding:3px 10px;border-radius:20px;border:none;cursor:pointer;font-size:11px;font-weight:500}
+.tbl-wrap{background:var(--bg2);border-radius:var(--r2);border:0.5px solid var(--br);overflow:hidden}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;padding:8px 10px;font-size:11px;color:var(--tx2);font-weight:500;border-bottom:0.5px solid var(--br);text-transform:uppercase;letter-spacing:0.04em;white-space:nowrap;background:var(--bg2)}
+td{padding:7px 10px;font-size:13px;border-bottom:0.5px solid var(--br);vertical-align:middle}
+tfoot td{font-size:12px;color:var(--tx2);font-weight:500;border-top:0.5px solid var(--br2);border-bottom:none;padding:10px 10px}
+.fbox{background:var(--bg2);border-radius:var(--r2);padding:16px;margin-bottom:16px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.ffull{grid-column:1/-1}
+.flbl{font-size:11px;color:var(--tx2);font-weight:500;margin-bottom:3px}
+.finp{width:100%;padding:7px 10px;border:0.5px solid var(--br2);border-radius:var(--r1);background:var(--bg3);color:var(--tx1);font-size:13px;outline:none}
+.finp:focus{border-color:var(--acc)}
+.ffoot{display:flex;gap:8px;justify-content:flex-end}
+.badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:500}
+.saldo-tbl{margin-top:20px}
+.saldo-tbl table{border-radius:var(--r2);overflow:hidden}
+tr.vikend-row td{background:rgba(127,119,221,0.05)}
+tr.vikend-row td.dn{color:var(--acc)}
+tr.praznik-row td{background:rgba(239,159,39,0.07)}
+tr.praznik-row td.dn{color:#EF9F27}
+tr.has-sati td{background:rgba(29,158,117,0.04)}
+tr.neradni-row td{opacity:0.55}
+.dn{font-weight:500;font-size:12px;color:var(--tx2);width:30px;text-align:center}
+.dname{font-size:11px;color:var(--tx2);width:28px}
+.tinp{padding:5px 7px;border:0.5px solid var(--br2);border-radius:6px;background:var(--bg3);color:var(--tx1);font-size:12px;width:70px;outline:none}
+.tinp:focus{border-color:var(--acc)}
+.sati-cell{font-weight:500;font-size:13px;min-width:50px;text-align:center}
+.ninp{padding:5px 7px;border:0.5px solid transparent;border-radius:6px;background:transparent;color:var(--tx2);font-size:12px;width:100%;outline:none}
+.ninp:focus{border-color:var(--br2);background:var(--bg3)}
+.dtype-sel{padding:4px 6px;border:0.5px solid var(--br2);border-radius:6px;background:var(--bg3);color:var(--tx1);font-size:11px;outline:none;cursor:pointer}
+.progress-bar{height:5px;background:var(--br);border-radius:3px;margin-top:6px;overflow:hidden}
+.progress-fill{height:100%;border-radius:3px;background:var(--acc);transition:width .3s}
+.leg{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:12px}
+.litem{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--tx2)}
+.ldot{width:10px;height:10px;border-radius:2px;flex-shrink:0}
+.agrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.krow{display:flex;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:0.5px solid var(--br)}
+.struct{display:flex;gap:36px;flex-wrap:wrap}
+.si .sl{font-size:10px;color:var(--tx2);text-transform:uppercase;letter-spacing:0.06em}
+.si .sv{font-size:20px;font-weight:500;margin-top:4px}
+.si .ss{font-size:11px;color:var(--tx2);margin-top:2px}
+</style>
+</head>
+<body>
+
+<div class="app-nav">
+  <button class="app-tab active" data-app="prihodi">💰 Prihodi</button>
+  <button class="app-tab" data-app="sati">🕐 Radni sati</button>
+</div>
+
+<!-- ══════════════ PRIHODI ══════════════ -->
+<div id="app-prihodi" class="section active">
+  <div class="shdr">
+    <div class="shdr-title">Prihodi 2026</div>
+    <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--tx2)">
+      EUR kurs:
+      <input type="number" id="kursInp" value="117" style="width:60px;padding:4px 8px;border:0.5px solid var(--br2);border-radius:var(--r1);background:var(--bg3);color:var(--tx1);font-size:12px;outline:none"/>
+      RSD
+    </div>
+  </div>
+  <div class="sub-tabs">
+    <button class="sub-tab active" data-tab="dash">Dashboard</button>
+    <button class="sub-tab" data-tab="plata">Plata</button>
+    <button class="sub-tab" data-tab="dod">Dodatni prihodi</button>
+    <button class="sub-tab" data-tab="analiza">Analiza</button>
+  </div>
+  <div class="body">
+    <div id="panel-dash" class="section active">
+      <div class="cards4" id="dashCards"></div>
+      <div class="card">
+        <div style="font-size:13px;font-weight:500;margin-bottom:8px">Mesečni pregled (po periodu plate)</div>
+        <div class="leg">
+          <div class="litem"><div class="ldot" style="background:#7F77DD"></div>Plata (TR+KO)</div>
+          <div class="litem"><div class="ldot" style="background:#EF9F27"></div>Akontacije</div>
+          <div class="litem"><div class="ldot" style="background:#1D9E75"></div>Dodatni prihodi</div>
+        </div>
+        <div style="position:relative;height:230px"><canvas id="barChart"></canvas></div>
+      </div>
+    </div>
+    <div id="panel-plata" class="section">
+      <div class="sec-hdr">
+        <div><div style="font-size:14px;font-weight:500">Evidencija plate</div><div id="plataSub" style="font-size:12px;color:var(--tx2);margin-top:2px"></div></div>
+        <button class="btn-p" id="btnAP">+ Nova stavka</button>
+      </div>
+      <div id="formP" style="display:none">
+        <div class="fbox" style="border:1.5px solid #7F77DD33">
+          <div id="fPtitle" style="font-size:12px;font-weight:500;color:var(--tx2);margin-bottom:12px">Nova platna stavka</div>
+          <div class="fgrid">
+            <div><div class="flbl">Datum</div><input type="date" id="pD" class="finp"/></div>
+            <div><div class="flbl">Tip</div><select id="pT" class="finp">
+              <option value="TR">TR — Uplata na račun</option>
+              <option value="KO">KO — Keš koverta</option>
+              <option value="AK">AK — Akontacija</option>
+            </select></div>
+            <div><div class="flbl">Period (MM/GG)</div><input type="text" id="pPer" class="finp" placeholder="05/26" maxlength="5"/></div>
+            <div></div>
+            <div class="ffull"><div class="flbl">Opis</div><input type="text" id="pO" class="finp" placeholder="npr. Akontacija 05/26"/></div>
+            <div><div class="flbl">Valuta</div><select id="pV" class="finp"><option value="RSD">RSD</option><option value="EUR">EUR</option></select></div>
+            <div><div class="flbl" id="pNL">Iznos (RSD)</div><input type="number" id="pN" class="finp"/></div>
+            <div id="eurH" class="ffull" style="display:none;font-size:12px;color:#1D9E75"></div>
+          </div>
+          <div class="ffoot"><button class="btn-s" id="btnCP">Otkaži</button><button class="btn-p" id="btnSP">Sačuvaj</button></div>
+        </div>
+      </div>
+      <div id="plataTbl" class="tbl-wrap"></div>
+      <div id="plataSaldo" class="saldo-tbl"></div>
+    </div>
+    <div id="panel-dod" class="section">
+      <div class="sec-hdr">
+        <div><div style="font-size:14px;font-weight:500">Dodatni prihodi</div><div id="dodSub" style="font-size:12px;color:var(--tx2);margin-top:2px"></div></div>
+        <button class="btn-p" id="btnAD">+ Novi posao</button>
+      </div>
+      <div id="formD" style="display:none">
+        <div class="fbox" style="border:1.5px solid #EF9F2744">
+          <div id="fDtitle" style="font-size:12px;font-weight:500;color:var(--tx2);margin-bottom:12px">Novi posao</div>
+          <div class="fgrid">
+            <div><div class="flbl">Kupac</div><input type="text" id="dK" class="finp"/></div>
+            <div><div class="flbl">Folder / Fajl</div><input type="text" id="dF" class="finp"/></div>
+            <div><div class="flbl">Datum</div><input type="date" id="dDt" class="finp"/></div>
+            <div><div class="flbl">Predato</div><input type="date" id="dPr" class="finp"/></div>
+            <div><div class="flbl">Iznos (RSD)</div><input type="number" id="dI" class="finp"/></div>
+            <div style="display:flex;align-items:center;padding-top:18px">
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px">
+                <input type="checkbox" id="dN" style="width:15px;height:15px;accent-color:#1D9E75"/> Naplaćeno
+              </label>
+            </div>
+            <div class="ffull"><div class="flbl">Opis (opciono)</div><input type="text" id="dO" class="finp"/></div>
+          </div>
+          <div class="ffoot"><button class="btn-s" id="btnCD">Otkaži</button><button class="btn-p" id="btnSD">Sačuvaj</button></div>
+        </div>
+      </div>
+      <div class="tbl-wrap" id="dodTbl"></div>
+    </div>
+    <div id="panel-analiza" class="section">
+      <div class="agrid">
+        <div class="card">
+          <div style="font-size:13px;font-weight:500;margin-bottom:8px">Prihodi po klijentu</div>
+          <div style="position:relative;height:200px"><canvas id="pieChart"></canvas></div>
+        </div>
+        <div class="card">
+          <div style="font-size:13px;font-weight:500;margin-bottom:12px">Rang klijenata</div>
+          <div id="klijTbl"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div style="font-size:13px;font-weight:500;margin-bottom:16px">Struktura ukupnih prihoda</div>
+        <div class="struct" id="structBox"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ SATI ══════════════ -->
+<div id="app-sati" class="section">
+  <div class="shdr">
+    <div class="nav" style="display:flex;align-items:center;gap:8px">
+      <button class="nav-btn" id="btnPrev">&#8249;</button>
+      <div class="mon-label" id="monLabel"></div>
+      <button class="nav-btn" id="btnNext">&#8250;</button>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <div style="font-size:12px;color:var(--tx2)">Norma h/dan:</div>
+      <input type="number" id="normaInp" value="8" min="1" max="24" style="width:50px;padding:4px 8px;border:0.5px solid var(--br2);border-radius:var(--r1);background:var(--bg3);color:var(--tx1);font-size:12px;outline:none"/>
+    </div>
+  </div>
+  <div class="body">
+    <div class="cards5" id="summCards"></div>
+    <div class="leg">
+      <div class="litem"><div class="ldot" style="background:rgba(127,119,221,0.35)"></div>Vikend</div>
+      <div class="litem"><div class="ldot" style="background:rgba(239,159,39,0.5)"></div>Državni praznik</div>
+      <div class="litem"><div class="ldot" style="background:rgba(29,158,117,0.3)"></div>Uneti sati</div>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:34px">#</th>
+            <th style="width:26px"></th>
+            <th style="width:82px">Datum</th>
+            <th style="width:110px">Tip dana</th>
+            <th style="width:76px">Dolazak</th>
+            <th style="width:76px">Odlazak</th>
+            <th style="width:58px;text-align:center">Sati</th>
+            <th>Napomena</th>
+          </tr>
+        </thead>
+        <tbody id="satBody"></tbody>
+        <tfoot id="satFoot"></tfoot>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+/* ══ CONSTANTS ══ */
+const PCLR="#7F77DD", DCLR="#EF9F27";
+const PC=["#7F77DD","#1D9E75","#EF9F27","#D85A30","#378ADD","#D4537E","#639922"];
+const MONTHS=["Januar","Februar","Mart","April","Maj","Jun","Jul","Avgust","Septembar","Oktobar","Novembar","Decembar"];
+const DAYS=["Ned","Pon","Uto","Sre","Čet","Pet","Sub"];
+
+/* ══ HELPERS ══ */
+const fR=n=>(n==null||n==="")?"—":Math.round(n).toLocaleString("sr-RS")+" RSD";
+const fD=d=>{if(!d)return"—";const[y,m,dd]=d.split("-");return`${dd}.${m}.${y}.`;};
+const gM=d=>d?parseInt(d.split("-")[1])-1:-1;
+const nI=a=>a.length?Math.max(...a.map(x=>x.id))+1:1;
+const fSati=h=>{if(h===null||h===undefined||h==="")return"—";const hh=Math.floor(h),mm=Math.round((h-hh)*60);return`${hh}:${mm.toString().padStart(2,"0")}`;};
+const fDate=(y,m,d)=>`${String(d).padStart(2,"0")}.${String(m+1).padStart(2,"0")}.${y}.`;
+function calcSati(dol,odl){
+  if(!dol||!odl)return null;
+  const[dh,dm]=dol.split(":").map(Number),[oh,om]=odl.split(":").map(Number);
+  const min=(oh*60+om)-(dh*60+dm);
+  return min>0?min/60:null;
+}
+// Parse period "MM/GG" → 0-based month index
+function perToMi(per){
+  if(!per)return -1;
+  const m=per.match(/^(\d{2})\//);
+  return m?parseInt(m[1])-1:-1;
+}
+// Extract period from opis string like "Plata 02/26"
+function extractPeriod(opis){
+  const m=(opis||"").match(/(\d{2})\/(\d{2})/);
+  return m?m[0]:"";
+}
+
+/* ══ DEFAULT DATA ══ */
+const IP=[
+  {id:1, datum:"2026-01-05", opis:"Akontacija 01/26", valuta:"EUR", neto:200,   iznos_rsd:23400,    tip:"AK", period:"01/26"},
+  {id:2, datum:"2026-01-30", opis:"Plata 01/26",      valuta:"RSD", neto:70000, iznos_rsd:70000,    tip:"TR", period:"01/26"},
+  {id:3, datum:"2026-01-30", opis:"Plata 01/26",      valuta:"EUR", neto:10,    iznos_rsd:11170,    tip:"KO", period:"01/26"},
+  {id:4, datum:"2026-02-24", opis:"Akontacija 02/26", valuta:"EUR", neto:50,    iznos_rsd:5850,     tip:"AK", period:"02/26"},
+  {id:5, datum:"2026-03-02", opis:"Plata 02/26",      valuta:"RSD", neto:69879, iznos_rsd:69879,    tip:"TR", period:"02/26"},
+  {id:6, datum:"2026-03-02", opis:"Plata 02/26",      valuta:"RSD", neto:8000,  iznos_rsd:8000,     tip:"KO", period:"02/26"},
+  {id:7, datum:"2026-03-02", opis:"Plata 02/26",      valuta:"EUR", neto:100,   iznos_rsd:11700,    tip:"KO", period:"02/26"},
+  {id:8, datum:"2026-03-16", opis:"Akontacija 03/26", valuta:"EUR", neto:100,   iznos_rsd:11700,    tip:"AK", period:"03/26"},
+  {id:9, datum:"2026-04-01", opis:"Plata 03/26",      valuta:"RSD", neto:70742, iznos_rsd:70742,    tip:"TR", period:"03/26"},
+  {id:10,datum:"2026-04-01", opis:"Plata 03/26",      valuta:"EUR", neto:200,   iznos_rsd:23400,    tip:"KO", period:"03/26"},
+  {id:11,datum:"2026-04-17", opis:"Akontacija 04/26", valuta:"EUR", neto:100,   iznos_rsd:11700,    tip:"AK", period:"04/26"},
+  {id:12,datum:"2026-04-24", opis:"Akontacija 04/26", valuta:"EUR", neto:100,   iznos_rsd:11700,    tip:"AK", period:"04/26"},
+  {id:13,datum:"2026-04-29", opis:"Plata 04/26",      valuta:"RSD", neto:79163.97,iznos_rsd:79163.97,tip:"TR",period:"04/26"},
+  {id:14,datum:"2026-04-29", opis:"Plata 04/26",      valuta:"EUR", neto:10,    iznos_rsd:1170,     tip:"KO", period:"04/26"},
+  {id:15,datum:"2026-05-27", opis:"Akontacija 05/26", valuta:"EUR", neto:0,     iznos_rsd:0,        tip:"AK", period:"05/26"},
+];
+const ID=[];
+
+/* ══ MIGRATION ══ */
+// Adds period and fixes tip for entries loaded from old localStorage
+function migratePlata(entries){
+  return entries.map(p=>{
+    const opis=p.opis||"";
+    // Fix tip: if opis says Akontacija but tip isn't AK yet
+    const tip=opis.toLowerCase().includes("akontacija")?"AK":p.tip;
+    // Add period if missing
+    const period=p.period||extractPeriod(opis);
+    return{...p,tip,period};
+  });
+}
+
+/* ══ STATE ══ */
+let plata=JSON.parse(JSON.stringify(IP));
+let dod=JSON.parse(JSON.stringify(ID));
+let kurs=117, editPId=null, editDId=null;
+let barCh=null, pieCh=null;
+
+function loadPrihodi(){
+  try{const v=localStorage.getItem("p26");if(v){plata=migratePlata(JSON.parse(v));}}catch{}
+  try{const v=localStorage.getItem("d26");if(v)dod=JSON.parse(v);}catch{}
+  try{const v=localStorage.getItem("k26");if(v){kurs=parseFloat(v);document.getElementById("kursInp").value=kurs;}}catch{}
+}
+const svP=()=>{try{localStorage.setItem("p26",JSON.stringify(plata));}catch{}};
+const svD=()=>{try{localStorage.setItem("d26",JSON.stringify(dod));}catch{}};
+const svK=()=>{try{localStorage.setItem("k26",String(kurs));}catch{}};
+const ukP=()=>plata.reduce((s,p)=>s+(p.iznos_rsd||0),0);
+const ukD=()=>dod.filter(d=>d.naplaceno).reduce((s,d)=>s+(d.iznos||0),0);
+const cek=()=>dod.filter(d=>!d.naplaceno).reduce((s,d)=>s+(d.iznos||0),0);
+
+/* ══ BADGE HELPER ══ */
+function tipBadge(tip){
+  const cfg={
+    TR:{bg:"#AFA9EC44",tx:"#3C3489"},
+    KO:{bg:"#9FE1CB44",tx:"#085041"},
+    AK:{bg:"#FAC77555",tx:"#7A4800"},
+  };
+  const c=cfg[tip]||{bg:"#eee",tx:"#333"};
+  return`<span class="badge" style="background:${c.bg};color:${c.tx}">${tip}</span>`;
+}
+
+/* ══ RENDER DASH ══ */
+function renderDash(){
+  const tot=ukP()+ukD();
+  document.getElementById("dashCards").innerHTML=[
+    {l:"Ukupno zarađeno",v:tot,c:"#1D9E75"},
+    {l:"Plata",v:ukP(),c:PCLR},
+    {l:"Dodatni prihodi",v:ukD(),c:DCLR},
+    {l:"Čeka naplatu",v:cek(),c:"#D85A30"},
+  ].map(({l,v,c})=>`<div class="card" style="border-top:2px solid ${c};padding-top:14px">
+    <div class="card-l">${l}</div><div class="card-v" style="color:${c}">${fR(v)}</div>
+  </div>`).join("");
+
+  // Group by period for bar chart
+  const lbs=["Jan","Feb","Mar","Apr","Maj"];
+  const pD=lbs.map((_,i)=>{
+    const mm=String(i+1).padStart(2,"0");
+    return plata.filter(p=>(p.period||"").startsWith(mm+"/")&&p.tip!=="AK").reduce((s,p)=>s+(p.iznos_rsd||0),0);
+  });
+  const akD=lbs.map((_,i)=>{
+    const mm=String(i+1).padStart(2,"0");
+    return plata.filter(p=>(p.period||"").startsWith(mm+"/")&&p.tip==="AK").reduce((s,p)=>s+(p.iznos_rsd||0),0);
+  });
+  const dD=lbs.map((_,i)=>dod.filter(d=>gM(d.datum)===i&&d.naplaceno).reduce((s,d)=>s+(d.iznos||0),0));
+
+  if(barCh)barCh.destroy();
+  barCh=new Chart(document.getElementById("barChart"),{
+    type:"bar",
+    data:{labels:lbs,datasets:[
+      {label:"Plata (TR+KO)",data:pD,backgroundColor:PCLR,borderRadius:3,stack:"s"},
+      {label:"Akontacije",data:akD,backgroundColor:"#EF9F27",borderRadius:3,stack:"s"},
+      {label:"Dodatni prihodi",data:dD,backgroundColor:"#1D9E75",borderRadius:3,stack:"s"},
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${fR(c.raw)}`}}},
+      scales:{
+        x:{grid:{display:false},border:{display:false},ticks:{color:"#888",font:{size:12}}},
+        y:{grid:{color:"rgba(128,128,128,0.1)"},border:{display:false},ticks:{color:"#888",font:{size:11},callback:v=>v>=1000?`${Math.round(v/1000)}k`:v}},
+      }}
+  });
+}
+
+/* ══ RENDER PLATA ══ */
+function renderPlata(){
+  document.getElementById("plataSub").textContent="Ukupno: "+fR(ukP());
+  document.getElementById("plataTbl").innerHTML=`<table>
+    <thead><tr><th>#</th><th>Datum</th><th>Period</th><th>Opis</th><th>Tip</th><th>Val.</th><th>Iznos</th><th>U RSD</th><th></th></tr></thead>
+    <tbody>${plata.map((p,i)=>`<tr>
+      <td style="color:var(--tx2);font-size:12px">${i+1}</td>
+      <td>${fD(p.datum)}</td>
+      <td style="color:var(--tx2);font-size:12px;font-weight:500">${p.period||"—"}</td>
+      <td>${p.opis}</td>
+      <td>${tipBadge(p.tip)}</td>
+      <td style="color:var(--tx2)">${p.valuta}</td>
+      <td style="color:var(--tx2)">${p.valuta==="EUR"?p.neto+" €":fR(p.neto)}</td>
+      <td style="font-weight:500;color:${p.tip==="AK"?"#BA7517":"#1D9E75"}">${fR(p.iznos_rsd)}</td>
+      <td style="white-space:nowrap"><button class="btn-e" onclick="openEP(${p.id})">uredi</button><button class="btn-d" onclick="delP(${p.id})">briši</button></td>
+    </tr>`).join("")}</tbody>
+    <tfoot><tr><td colspan="7">Ukupno</td><td style="color:#1D9E75;font-size:14px;font-weight:500">${fR(ukP())}</td><td></td></tr></tfoot>
+  </table>`;
+
+  // ── Mesečni saldo po periodu ──
+  const mesMap={};
+  plata.forEach(p=>{
+    const per=p.period||"";if(!per)return;
+    if(!mesMap[per])mesMap[per]={ak:0,pl:0};
+    if(p.tip==="AK")mesMap[per].ak+=(p.iznos_rsd||0);
+    else mesMap[per].pl+=(p.iznos_rsd||0);
+  });
+  const mesEntries=Object.entries(mesMap).sort((a,b)=>a[0].localeCompare(b[0]));
+  if(!mesEntries.length){document.getElementById("plataSaldo").innerHTML="";return;}
+
+  const totAk=mesEntries.reduce((s,[,v])=>s+v.ak,0);
+  const totPl=mesEntries.reduce((s,[,v])=>s+v.pl,0);
+  const totUk=totAk+totPl;
+  // Saldo = outstanding akontacija (negative) only for months where salary hasn't arrived yet
+  const totSaldo=mesEntries.reduce((s,[,v])=>s+(v.pl===0?-v.ak:0),0);
+
+  document.getElementById("plataSaldo").innerHTML=`
+  <div style="font-size:13px;font-weight:500;margin:20px 0 10px">Mesečni pregled plate</div>
+  <div class="tbl-wrap"><table>
+    <thead><tr>
+      <th>Period</th>
+      <th style="text-align:right">Akontacije</th>
+      <th style="text-align:right">Plata (TR+KO)</th>
+      <th style="text-align:right">UK za MM</th>
+      <th style="text-align:right">Saldo</th>
+    </tr></thead>
+    <tbody>${mesEntries.map(([per,v])=>{
+      const uk=v.ak+v.pl;
+      // Saldo: negative (debt) only when plata hasn't arrived yet for this period
+      const saldo=v.pl===0?-v.ak:0;
+      const mi=parseInt(per.split("/")[0])-1;
+      const mesIme=MONTHS[mi]||per;
+      return`<tr>
+        <td><span style="font-weight:500">${mesIme}</span> <span style="font-size:11px;color:var(--tx2)">${per}</span></td>
+        <td style="text-align:right;color:#BA7517">${v.ak?fR(v.ak):"—"}</td>
+        <td style="text-align:right;color:#1D9E75">${v.pl?fR(v.pl):"—"}</td>
+        <td style="text-align:right;font-weight:500;color:#1D9E75">${fR(uk)}</td>
+        <td style="text-align:right;font-weight:500;color:${saldo<0?"#D85A30":"var(--tx2)"}">${saldo<0?fR(saldo):"—"}</td>
+      </tr>`;
+    }).join("")}</tbody>
+    <tfoot><tr>
+      <td style="font-weight:500">Ukupno</td>
+      <td style="text-align:right;color:#BA7517">${fR(totAk)}</td>
+      <td style="text-align:right;color:#1D9E75">${fR(totPl)}</td>
+      <td style="text-align:right;font-weight:500;color:#1D9E75">${fR(totUk)}</td>
+      <td style="text-align:right;font-weight:500;color:${totSaldo<0?"#D85A30":"var(--tx2)"}">${totSaldo<0?fR(totSaldo):"—"}</td>
+    </tr></tfoot>
+  </table></div>`;
+}
+
+/* ══ RENDER DOD ══ */
+function renderDod(){
+  document.getElementById("dodSub").innerHTML=`Naplaćeno: <span style="color:#1D9E75">${fR(ukD())}</span> · Čeka: <span style="color:#BA7517">${fR(cek())}</span>`;
+  document.getElementById("dodTbl").innerHTML=`<table>
+    <thead><tr><th>#</th><th>Kupac</th><th>Datum</th><th>Folder</th><th>Predato</th><th>Iznos</th><th>Status</th><th></th></tr></thead>
+    <tbody>${dod.map(d=>`<tr>
+      <td style="color:var(--tx2);font-size:12px">${d.id}</td>
+      <td style="font-weight:500">${d.kupac}</td>
+      <td style="color:var(--tx2)">${fD(d.datum)}</td>
+      <td style="color:var(--tx2);font-size:12px">${d.folder||"—"}</td>
+      <td style="color:var(--tx2)">${fD(d.predato)}</td>
+      <td style="font-weight:500;color:${d.naplaceno?"#1D9E75":d.iznos?"#BA7517":"var(--tx2)"}">${d.iznos?fR(d.iznos):"—"}</td>
+      <td><button class="stbtn" style="background:${d.naplaceno?"#9FE1CB55":"#FAC77555"};color:${d.naplaceno?"#085041":"#633806"}" onclick="togN(${d.id})">${d.naplaceno?"naplaceno":"ceka"}</button></td>
+      <td style="white-space:nowrap"><button class="btn-e" onclick="openED(${d.id})">uredi</button><button class="btn-d" onclick="delD(${d.id})">briši</button></td>
+    </tr>`).join("")}</tbody>
+    <tfoot><tr><td colspan="5">Ukupno naplaćeno</td><td style="color:#1D9E75;font-size:14px;font-weight:500">${fR(ukD())}</td><td colspan="2"></td></tr></tfoot>
+  </table>`;
+}
+
+/* ══ RENDER ANALIZA ══ */
+function renderAnaliza(){
+  const km={};
+  dod.filter(d=>d.naplaceno&&d.kupac).forEach(d=>{km[d.kupac]=(km[d.kupac]||0)+(d.iznos||0);});
+  const kd=Object.entries(km).map(([name,value])=>({name,value})).sort((a,b)=>b.value-a.value);
+  if(pieCh)pieCh.destroy();
+  pieCh=new Chart(document.getElementById("pieChart"),{
+    type:"doughnut",
+    data:{labels:kd.map(k=>k.name),datasets:[{data:kd.map(k=>k.value),backgroundColor:PC,borderWidth:0}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${c.label}: ${fR(c.raw)}`}}}}
+  });
+  const tot=ukD();
+  document.getElementById("klijTbl").innerHTML=kd.map((k,i)=>`
+    <div class="krow">
+      <div style="display:flex;align-items:center;gap:8px">
+        <div style="width:8px;height:8px;border-radius:50%;background:${PC[i%PC.length]};flex-shrink:0"></div>
+        <span style="font-size:13px">${k.name}</span>
+      </div>
+      <div style="display:flex;gap:12px;align-items:baseline">
+        <span style="font-size:13px;font-weight:500;color:#1D9E75">${fR(k.value)}</span>
+        <span style="font-size:11px;color:var(--tx2);min-width:30px;text-align:right">${tot>0?Math.round(k.value/tot*100):0}%</span>
+      </div>
+    </div>`).join("");
+  const t=ukP()+ukD();
+  document.getElementById("structBox").innerHTML=[
+    {l:"Plata",v:ukP(),c:PCLR,s:t>0?`${(ukP()/t*100).toFixed(1)}% od ukupnog`:""},
+    {l:"Dodatni prihodi",v:ukD(),c:DCLR,s:t>0?`${(ukD()/t*100).toFixed(1)}% od ukupnog`:""},
+    {l:"Ukupno",v:t,c:"#1D9E75",s:""},
+  ].map(({l,v,c,s})=>`<div class="si"><div class="sl">${l}</div><div class="sv" style="color:${c}">${fR(v)}</div>${s?`<div class="ss">${s}</div>`:""}</div>`).join("");
+}
+
+/* ══ SUB-TABS ══ */
+document.querySelectorAll(".sub-tab").forEach(btn=>{
+  btn.onclick=()=>{
+    document.querySelectorAll(".sub-tab").forEach(b=>b.classList.remove("active"));
+    ["dash","plata","dod","analiza"].forEach(id=>document.getElementById("panel-"+id).classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("panel-"+btn.dataset.tab).classList.add("active");
+    if(btn.dataset.tab==="analiza")renderAnaliza();
+    if(btn.dataset.tab==="dash")renderDash();
+  };
+});
+
+/* ══ KURS ══ */
+document.getElementById("kursInp").oninput=e=>{kurs=parseFloat(e.target.value)||kurs;svK();updEH();};
+function updEH(){
+  const v=document.getElementById("pV").value,n=parseFloat(document.getElementById("pN").value)||0;
+  document.getElementById("pNL").textContent="Iznos ("+v+")";
+  const h=document.getElementById("eurH");
+  h.style.display=(v==="EUR"&&n>0)?"block":"none";
+  if(v==="EUR"&&n>0)h.textContent=`≈ ${fR(n*kurs)} (kurs ${kurs} RSD/EUR)`;
+}
+document.getElementById("pV").oninput=updEH;
+document.getElementById("pN").oninput=updEH;
+
+/* ══ FORM P ══ */
+function openFP(item){
+  editPId=item?item.id:null;
+  document.getElementById("fPtitle").textContent=item?"Izmeni stavku":"Nova platna stavka";
+  document.getElementById("pD").value=item?.datum||"";
+  document.getElementById("pT").value=item?.tip||"TR";
+  document.getElementById("pPer").value=item?.period||"";
+  document.getElementById("pO").value=item?.opis||"";
+  document.getElementById("pV").value=item?.valuta||"RSD";
+  document.getElementById("pN").value=item?.neto||"";
+  updEH();document.getElementById("formP").style.display="block";
+}
+function openEP(id){openFP(plata.find(p=>p.id===id));}
+document.getElementById("btnAP").onclick=()=>openFP(null);
+document.getElementById("btnCP").onclick=()=>{document.getElementById("formP").style.display="none";editPId=null;};
+document.getElementById("btnSP").onclick=()=>{
+  const neto=parseFloat(document.getElementById("pN").value)||0,valuta=document.getElementById("pV").value;
+  const item={
+    datum:document.getElementById("pD").value,
+    tip:document.getElementById("pT").value,
+    period:document.getElementById("pPer").value,
+    opis:document.getElementById("pO").value,
+    valuta,neto,
+    iznos_rsd:valuta==="EUR"?neto*kurs:neto
+  };
+  if(editPId)plata=plata.map(p=>p.id===editPId?{...item,id:editPId}:p);
+  else plata=[...plata,{...item,id:nI(plata)}];
+  svP();document.getElementById("formP").style.display="none";editPId=null;
+  renderPlata();renderDash();
+};
+
+/* ══ FORM D ══ */
+function openFD(item){
+  editDId=item?item.id:null;
+  document.getElementById("fDtitle").textContent=item?"Izmeni stavku":"Novi posao";
+  document.getElementById("dK").value=item?.kupac||"";
+  document.getElementById("dF").value=item?.folder||"";
+  document.getElementById("dDt").value=item?.datum||"";
+  document.getElementById("dPr").value=item?.predato||"";
+  document.getElementById("dI").value=item?.iznos||"";
+  document.getElementById("dN").checked=item?.naplaceno||false;
+  document.getElementById("dO").value=item?.opis||"";
+  document.getElementById("formD").style.display="block";
+}
+function openED(id){openFD(dod.find(d=>d.id===id));}
+document.getElementById("btnAD").onclick=()=>openFD(null);
+document.getElementById("btnCD").onclick=()=>{document.getElementById("formD").style.display="none";editDId=null;};
+document.getElementById("btnSD").onclick=()=>{
+  const item={kupac:document.getElementById("dK").value,folder:document.getElementById("dF").value,datum:document.getElementById("dDt").value,predato:document.getElementById("dPr").value,iznos:parseFloat(document.getElementById("dI").value)||0,naplaceno:document.getElementById("dN").checked,opis:document.getElementById("dO").value};
+  if(editDId)dod=dod.map(d=>d.id===editDId?{...item,id:editDId}:d);
+  else dod=[...dod,{...item,id:nI(dod)}];
+  svD();document.getElementById("formD").style.display="none";editDId=null;
+  renderDod();renderDash();
+};
+function delP(id){plata=plata.filter(p=>p.id!==id);svP();renderPlata();renderDash();}
+function delD(id){dod=dod.filter(d=>d.id!==id);svD();renderDod();renderDash();}
+function togN(id){dod=dod.map(d=>d.id===id?{...d,naplaceno:!d.naplaceno}:d);svD();renderDod();renderDash();}
+
+/* ══════════════ SATI ══════════════ */
+let curYear=2026, curMonth=4, norma=8;
+function stKey(y,m){return`sati_${y}_${m}`;}
+function loadMonth(y,m){try{const v=localStorage.getItem(stKey(y,m));if(v)return JSON.parse(v);}catch{}return buildEmpty(y,m);}
+function saveMonth(y,m,data){try{localStorage.setItem(stKey(y,m),JSON.stringify(data));}catch{}}
+function saveNorma(){try{localStorage.setItem("sati_norma",String(norma));}catch{}}
+function loadNorma(){try{const v=localStorage.getItem("sati_norma");if(v)norma=parseFloat(v)||8;}catch{}}
+function buildEmpty(y,m){
+  const days=new Date(y,m+1,0).getDate(),rows=[];
+  for(let d=1;d<=days;d++){const dow=new Date(y,m,d).getDay();rows.push({d,tip:(dow===0||dow===6)?"vikend":"radni",dolazak:"",odlazak:"",napomena:""});}
+  return rows;
+}
+function renderSati(){
+  document.getElementById("monLabel").textContent=MONTHS[curMonth]+" "+curYear;
+  const data=loadMonth(curYear,curMonth);
+  const radniDani=data.filter(r=>r.tip==="radni").length;
+  const radniSati=radniDani*norma;
+  const unetiDani=data.filter(r=>r.dolazak&&r.odlazak).length;
+  const unetiSati=data.reduce((s,r)=>{const h=calcSati(r.dolazak,r.odlazak);return s+(h||0);},0);
+  const diff=unetiSati-radniSati;
+  document.getElementById("summCards").innerHTML=[
+    {l:"Radnih dana",v:radniDani,c:"var(--tx1)",bar:null},
+    {l:"Moguće sati",v:radniSati+" h",c:"var(--tx2)",bar:null},
+    {l:"Odrađenih dana",v:unetiDani,c:PCLR,bar:null},
+    {l:"Ukupno odrađeno",v:fSati(unetiSati)+" h",c:"#1D9E75",bar:radniSati>0?Math.min(unetiSati/radniSati*100,100):0},
+    {l:"Razlika",v:(diff>=0?"+":"-")+fSati(Math.abs(diff))+" h",c:diff>=0?"#1D9E75":"#D85A30",bar:null},
+  ].map(({l,v,c,bar})=>`<div class="card"><div class="card-l">${l}</div><div class="card-v" style="color:${c}">${v}</div>${bar!==null?`<div class="progress-bar"><div class="progress-fill" style="width:${bar}%"></div></div>`:""}</div>`).join("");
+  const body=document.getElementById("satBody");body.innerHTML="";
+  data.forEach((r,i)=>{
+    const dow=new Date(curYear,curMonth,r.d).getDay();
+    const sati=calcSati(r.dolazak,r.odlazak);
+    let trClass="";
+    if(r.tip==="vikend")trClass="vikend-row";
+    else if(r.tip==="praznik")trClass="praznik-row";
+    else if(r.tip==="godisnjiOdmor")trClass="vikend-row";
+    else if(r.tip==="slobodan"||r.tip==="bolovanje")trClass="neradni-row";
+    else if(sati!==null)trClass="has-sati";
+    const sc=sati===null?"var(--tx2)":sati>=norma?"#1D9E75":sati<norma*0.75?"#D85A30":"#BA7517";
+    const tr=document.createElement("tr");if(trClass)tr.className=trClass;
+    tr.innerHTML=`
+      <td class="dn">${r.d}</td>
+      <td class="dname" style="color:${dow===0||dow===6?"var(--acc)":"var(--tx2)"}">${DAYS[dow]}</td>
+      <td style="color:var(--tx2);font-size:12px">${fDate(curYear,curMonth,r.d)}</td>
+      <td><select class="dtype-sel" data-idx="${i}">
+        <option value="radni"${r.tip==="radni"?" selected":""}>Radni</option>
+        <option value="vikend"${r.tip==="vikend"?" selected":""}>Vikend</option>
+        <option value="praznik"${r.tip==="praznik"?" selected":""}>Državni praznik</option>
+        <option value="godisnjiOdmor"${r.tip==="godisnjiOdmor"?" selected":""}>Godišnji odmor</option>
+        <option value="slobodan"${r.tip==="slobodan"?" selected":""}>Slobodan dan</option>
+        <option value="bolovanje"${r.tip==="bolovanje"?" selected":""}>Bolovanje</option>
+      </select></td>
+      <td><input type="time" class="tinp dol" data-idx="${i}" value="${r.dolazak||""}"/></td>
+      <td><input type="time" class="tinp odl" data-idx="${i}" value="${r.odlazak||""}"/></td>
+      <td class="sati-cell" style="color:${sc}">${fSati(sati)}</td>
+      <td><input type="text" class="ninp nap" data-idx="${i}" value="${r.napomena||""}" placeholder="napomena…"/></td>
+    `;
+    body.appendChild(tr);
+  });
+  document.getElementById("satFoot").innerHTML=`<tr>
+    <td colspan="6" style="text-align:right;padding-right:16px">Ukupno odrađeno:</td>
+    <td style="text-align:center;font-size:15px;font-weight:500;color:#1D9E75">${fSati(unetiSati)}</td>
+    <td style="color:var(--tx2);font-size:12px">${unetiDani} dan${unetiDani===1?"":"a"} od ${radniDani} radnih</td>
+  </tr>`;
+  body.querySelectorAll(".dol,.odl,.nap").forEach(inp=>{
+    inp.addEventListener("change",e=>{
+      const idx=parseInt(e.target.dataset.idx),d2=loadMonth(curYear,curMonth);
+      if(e.target.classList.contains("dol"))d2[idx].dolazak=e.target.value;
+      else if(e.target.classList.contains("odl"))d2[idx].odlazak=e.target.value;
+      else d2[idx].napomena=e.target.value;
+      saveMonth(curYear,curMonth,d2);renderSati();
+    });
+  });
+  body.querySelectorAll(".dtype-sel").forEach(sel=>{
+    sel.addEventListener("change",e=>{
+      const idx=parseInt(e.target.dataset.idx),d2=loadMonth(curYear,curMonth);
+      d2[idx].tip=e.target.value;
+      if(["vikend","praznik","slobodan"].includes(e.target.value)){d2[idx].dolazak="";d2[idx].odlazak="";}
+      saveMonth(curYear,curMonth,d2);renderSati();
+    });
+  });
+}
+function seedMaj(){
+  const k=stKey(2026,4);if(localStorage.getItem(k))return;
+  const data=buildEmpty(2026,4);
+  data[0].tip="praznik";data[1].tip="praznik";data[2].tip="praznik";
+  const e={4:{dol:"14:00",odl:"21:00"},5:{dol:"15:00",odl:"21:00"},6:{dol:"07:00",odl:"16:00"},
+    7:{dol:"14:00",odl:"22:00"},8:{dol:"14:00",odl:"22:00"},9:{dol:"12:00",odl:"18:00",nap:"Upisano 5h?!"},
+    11:{dol:"14:00",odl:"22:00"},12:{dol:"16:00",odl:"22:00"},13:{dol:"14:00",odl:"22:30"},
+    14:{dol:"14:00",odl:"22:00"},15:{dol:"14:00",odl:"22:00"},16:{dol:"12:00",odl:"17:00"}};
+  Object.entries(e).forEach(([d,v])=>{const i=parseInt(d)-1;data[i].dolazak=v.dol;data[i].odlazak=v.odl;if(v.nap)data[i].napomena=v.nap;});
+  saveMonth(2026,4,data);
+}
+document.getElementById("btnPrev").onclick=()=>{curMonth--;if(curMonth<0){curMonth=11;curYear--;}renderSati();};
+document.getElementById("btnNext").onclick=()=>{curMonth++;if(curMonth>11){curMonth=0;curYear++;}renderSati();};
+document.getElementById("normaInp").oninput=e=>{norma=parseFloat(e.target.value)||8;saveNorma();renderSati();};
+
+/* ══ APP TABS ══ */
+document.querySelectorAll(".app-tab").forEach(btn=>{
+  btn.onclick=()=>{
+    document.querySelectorAll(".app-tab").forEach(b=>b.classList.remove("active"));
+    document.querySelectorAll("#app-prihodi,#app-sati").forEach(s=>s.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("app-"+btn.dataset.app).classList.add("active");
+  };
+});
+
+/* ══ INIT ══ */
+loadPrihodi();
+loadNorma();
+document.getElementById("normaInp").value=norma;
+seedMaj();
+renderDash();renderPlata();renderDod();renderSati();
+</script>
+</body>
+</html>
